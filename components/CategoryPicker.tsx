@@ -54,13 +54,17 @@ export default function CategoryPicker({ categories, value, onChange, onCategori
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
+  // Se abre solo cuando llega un pedido NUEVO (otro id o nonce), no cuando la pantalla vuelve a dibujarse:
+  // antes dependía del objeto y, si el padre lo creaba en cada render, se abría con cada tecla (2026-11-26)
+  const openInId = openIn?.id ?? null;
+  const openInNonce = openIn?.nonce ?? null;
   useEffect(() => {
-    if (openIn) {
+    if (openInId && openInNonce) {
       setOpen(true);
       // tras el efecto de apertura, fijar el paso en la categoría pedida
-      setTimeout(() => setStep(openIn.id), 0);
+      setTimeout(() => setStep(openInId), 0);
     }
-  }, [openIn]);
+  }, [openInId, openInNonce]);
 
   useEffect(() => {
     if (openNonce) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { Category, Product } from "@/types/database";
 import { findSimilar, nameKey } from "@/lib/categories";
 import CategoryPicker from "@/components/CategoryPicker";
@@ -37,6 +37,8 @@ export default function LocationSection({
   onSetup: () => void;
 }) {
   const [openPicker, setOpenPicker] = useState<{ step: string | null; nonce: number } | null>(null);
+  // Objeto estable: un objeto nuevo en cada render reabría el selector al escribir precio o stock (2026-11-26)
+  const pickerOpenIn = useMemo(() => (openPicker?.step ? { id: openPicker.step, nonce: openPicker.nonce } : openIn), [openPicker, openIn]);
   const meta = product.ai_meta ?? {};
   const cat = categoryId ? categories.find((c) => c.id === categoryId) ?? null : null;
   const top = cat?.parent_id ? categories.find((c) => c.id === cat.parent_id) ?? cat : cat;
@@ -84,7 +86,7 @@ export default function LocationSection({
           onChange={onCategory}
           onCategoriesChange={onCategoriesChange}
           emptyLabel="Sin categoría"
-          openIn={openPicker?.step ? { id: openPicker.step, nonce: openPicker.nonce } : openIn}
+          openIn={pickerOpenIn}
           openNonce={openPicker?.step === null ? openPicker.nonce : undefined}
         />
       </div>

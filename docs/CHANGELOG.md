@@ -3,6 +3,19 @@
 Cada entrada indica **qué cambió**, **por qué** y **cómo validarlo** en <https://inventaria.pages.dev>.
 Referencia de riesgos: [AUDITORIA.md](AUDITORIA.md).
 
+## 2026-11-26 · Corrección
+
+### 17.26 El selector de categoría se abría solo al escribir precio o stock
+- **Qué**:
+  - **El error:** en Revisar (productos nuevos por foto), después de tocar «Cambiar» en la categoría o subcategoría, o «Ver todas», cada tecla en precio, stock u otro dato volvía a abrir el selector de categorías.
+  - **La causa:** la pantalla le pasaba al selector un pedido de apertura nuevo en cada repintado, y el selector lo tomaba como un pedido de abrirse.
+  - **Arreglo:**
+    - `components/review/LocationSection.tsx`: el pedido queda fijo mientras no se toque «Cambiar».
+    - `components/CategoryPicker.tsx`: el selector solo se abre cuando cambia de verdad el pedido (otra categoría u otro toque), así no puede repetirse en otra pantalla.
+- **Validar**:
+  - Agregar › Foto → Revisar → «Cambiar» en la subcategoría → elegir una → escribir precio y stock. El selector ya no se abre.
+  - «Cambiar» sigue abriéndolo al tocarlo, y «Que la elija la IA» sin una subcategoría clara también.
+
 ## 2026-11-19 · Pendientes antes de C6 · P4
 
 ### 17.25 IA: cupo compartido y «posible duplicado» más certero
